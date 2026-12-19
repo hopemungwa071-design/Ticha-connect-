@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Ticha Connect</string>
+    <string name="brand_wordmark">TICHA CONNECT</string>
+    <string name="brand_slogan">Connect • Share • Discover</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_discover">Discover</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="cd_app_logo">Ticha Connect logo</string>
+    <string name="cd_search">Search users and content</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_admin_dashboard">Admin dashboard</string>
+    <string name="cd_like">Like</string>
+    <string name="cd_comment">Comment</string>
+    <string name="cd_share">Share</string>
+    <string name="cd_bookmark">Save post</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_voice_call">Start voice call</string>
+    <string name="cd_video_call">Start video call</string>
+    <string name="cd_send_sms">Send SMS</string>
+    <string name="cd_record_voice">Record voice message</string>
+    <string name="cd_send_message">Send message</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_toggle_mute">Toggle sound</string>
+</resources>

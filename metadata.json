@@ -1,0 +1,6 @@
+{
+  "name": "Ticha Connect",
+  "description": "Connect • Share • Discover — A modern social networking platform with photo and video feeds, short-video discovery, messaging, voice notes, SMS, calls, and moderation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

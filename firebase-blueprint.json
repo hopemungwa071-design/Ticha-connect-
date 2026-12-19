@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "User Private Account",
+      "description": "Private PII profile for an authenticated user (email, phone).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "Public Creator Profile",
+      "description": "Publicly discoverable creator profile without email/phone PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "handle", "visibility", "followersCount", "followingCount", "postsCount", "verified", "createdAt", "updatedAt"]
+    },
+    "Post": {
+      "title": "Social Post or Short Video Reel",
+      "description": "Feed post or vertical TikTok-style short video reel.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["image", "video", "text"] },
+        "feedType": { "type": "string", "enum": ["post", "reel"] },
+        "hashtags": { "type": "array" },
+        "audioTitle": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["public", "removed"] },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "caption", "mediaType", "feedType", "hashtags", "likesCount", "commentsCount", "sharesCount", "visibility", "flagged", "createdAt", "updatedAt"]
+    },
+    "Comment": {
+      "title": "Post Comment",
+      "description": "Comment on a post or short video.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "text", "visibility", "createdAt"]
+    },
+    "PostLike": {
+      "title": "Post Like",
+      "description": "Like record by a user on a post.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "visibility", "createdAt"]
+    },
+    "Follow": {
+      "title": "Follow Edge",
+      "description": "Follow relationship between two users.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetId", "memberUids", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Direct Message Thread",
+      "description": "Private 1:1 chat thread.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "peerName": { "type": "string" },
+        "peerHandle": { "type": "string" },
+        "peerAvatarUrl": { "type": "string" },
+        "peerPhone": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["text", "voice", "image", "call"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "title", "peerName", "lastMessage", "lastMessageType", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Text, voice note, media, or call log message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "voice", "image", "call"] },
+        "mediaDurationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "memberUids", "senderId", "senderName", "text", "messageType", "mediaDurationSec", "createdAt"]
+    },
+    "CallSession": {
+      "title": "Voice or Video Call Session",
+      "description": "In-app voice/video call signaling record.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleePhone": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "callType": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "connected", "ended"] },
+        "durationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "memberUids", "callType", "status", "durationSec", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "User Notification",
+      "description": "Activity alert for likes, comments, follows, messages, and calls.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "message", "call"] },
+        "message": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "message", "targetId", "read", "createdAt"]
+    },
+    "Report": {
+      "title": "Content or User Report",
+      "description": "Moderation report submitted by users and triaged by admins.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["user", "post"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Saved Post Bookmark",
+      "description": "Post bookmarked by user.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "Blocked User Entry",
+      "description": "User blocked by owner.",
+      "type": "object",
+      "properties": {
+        "blockedUserId": { "type": "string" },
+        "blockedName": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUserId", "blockedName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": "UserPrivate", "description": "Admin UID allowlist." },
+    "/users/{userId}": { "schema": "UserPrivate", "description": "Private user account PII." },
+    "/users/{userId}/bookmarks/{postId}": { "schema": "Bookmark", "description": "User saved posts." },
+    "/users/{userId}/blocked/{blockedUserId}": { "schema": "BlockedUser", "description": "User block list." },
+    "/public_profiles/{userId}": { "schema": "PublicProfile", "description": "Public discoverable profiles." },
+    "/posts/{postId}": { "schema": "Post", "description": "Posts and short-video reels." },
+    "/posts/{postId}/comments/{commentId}": { "schema": "Comment", "description": "Post comments." },
+    "/posts/{postId}/likes/{likeUserId}": { "schema": "PostLike", "description": "Post likes." },
+    "/follows/{followId}": { "schema": "Follow", "description": "Follow relationships." },
+    "/conversations/{convId}": { "schema": "Conversation", "description": "Direct messaging threads." },
+    "/conversations/{convId}/messages/{messageId}": { "schema": "Message", "description": "Messages and voice notes." },
+    "/calls/{callId}": { "schema": "CallSession", "description": "Voice and video call signaling." },
+    "/notifications/{notifId}": { "schema": "Notification", "description": "User notifications." },
+    "/reports/{reportId}": { "schema": "Report", "description": "Moderation reports." }
+  }
+}
